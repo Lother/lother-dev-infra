@@ -1,0 +1,17 @@
+# /etc/msmtprc  (chmod 600, owner root)
+# Gmail needs 2-Step Verification and an App Password:
+#   Google Account -> Security -> 2-Step Verification -> App passwords
+defaults
+auth           on
+tls            on
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
+logfile        /var/log/msmtp.log
+
+account        gmail
+host           smtp.gmail.com
+port           587
+from           YOUR_ACCOUNT@gmail.com
+user           YOUR_ACCOUNT@gmail.com
+password       YOUR_16_CHARACTER_APP_PASSWORD
+
+account default : gmail

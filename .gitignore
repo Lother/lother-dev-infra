@@ -1,0 +1,3 @@
+letsencrypt/hooks/lexicon/lexicon.env
+msmtprc
+*.pem

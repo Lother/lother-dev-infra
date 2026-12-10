@@ -1,0 +1,15 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck fail2ban/watchdog/*.sh letsencrypt/update.sh letsencrypt/hooks/lexicon/hook.sh tests/run.sh
+      - name: fail2ban filters
+        run: |
+          sudo apt-get install -y -q fail2ban
+          tests/run.sh

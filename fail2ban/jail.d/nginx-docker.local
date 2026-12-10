@@ -1,0 +1,42 @@
+# nginx runs in Docker: read its access log from journald (stdout only, PRIORITY=6)
+# and ban in DOCKER-USER, since published ports bypass the INPUT chain.
+# iptables-allports + protocol=all also blocks UDP 443 (HTTP/3).
+#
+# ignoreip: the Docker bridge (Longview polls nginx through it) and localhost.
+# If jail.local sets its own ignoreip, add those addresses here too.
+
+[nginx-botsearch]
+# Superseded by nginx-scan below
+enabled = false
+
+[nginx-scan]
+# Scripts, dotfiles, backups, CMS and admin paths: unambiguous probes
+enabled      = true
+filter       = nginx-scan
+backend      = systemd
+journalmatch = CONTAINER_NAME=nginx PRIORITY=6
+chain        = DOCKER-USER
+banaction    = iptables-allports
+protocol     = all
+ignoreip     = 127.0.0.1/8 ::1 172.16.0.0/12
+maxretry     = 2
+findtime     = 1d
+bantime      = 1d
+bantime.increment = true
+bantime.maxtime   = 4w
+
+[nginx-4xx]
+# Catch-all: many 400/403/404/405/444 from one address in a short time
+enabled      = true
+filter       = nginx-4xx
+backend      = systemd
+journalmatch = CONTAINER_NAME=nginx PRIORITY=6
+chain        = DOCKER-USER
+banaction    = iptables-allports
+protocol     = all
+ignoreip     = 127.0.0.1/8 ::1 172.16.0.0/12
+maxretry     = 10
+findtime     = 10m
+bantime      = 1d
+bantime.increment = true
+bantime.maxtime   = 4w

@@ -1,0 +1,8 @@
+[Unit]
+Description=Mail a daily fail2ban summary
+After=fail2ban.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/conf.d/fail2ban-alerts
+ExecStart=/usr/local/sbin/fail2ban-report.sh

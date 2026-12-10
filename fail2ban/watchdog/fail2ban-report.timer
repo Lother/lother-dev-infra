@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily fail2ban summary mail
+
+[Timer]
+OnCalendar=*-*-* 08:53
+Persistent=true
+
+[Install]
+WantedBy=timers.target

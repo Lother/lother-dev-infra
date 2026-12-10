@@ -1,0 +1,14 @@
+# Repeat offenders: banned 3 times by any jail within a week -> blocked for 4 weeks,
+# on the host (sshd) and in front of the Docker containers (nginx), all protocols.
+
+[recidive]
+enabled   = true
+backend   = auto
+logpath   = /var/log/fail2ban.log
+chain     = INPUT,DOCKER-USER
+banaction = iptables-allports
+protocol  = all
+ignoreip  = 127.0.0.1/8 ::1 172.16.0.0/12
+maxretry  = 3
+findtime  = 1w
+bantime   = 4w
